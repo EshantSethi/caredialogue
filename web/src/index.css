@@ -1,0 +1,107 @@
+@import "@fontsource-variable/fraunces";
+@import "@fontsource-variable/atkinson-hyperlegible-next";
+@import "tailwindcss";
+
+/*
+ * CareDialogue design tokens — warm paper, deep teal, charcoal ink.
+ * All text/background pairs used meet WCAG AA contrast.
+ */
+@theme {
+  --font-sans: "Atkinson Hyperlegible Next Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Fraunces Variable", ui-serif, Georgia, serif;
+
+  --color-paper: #faf7f2;
+  --color-sand: #f2ede4;
+  --color-line: #e3dccf;
+  --color-line-strong: #cfc6b6;
+  --color-ink: #23272b;
+  --color-ink-soft: #464c52;
+  --color-muted: #646a70;
+
+  --color-teal-50: #eef5f3;
+  --color-teal-100: #dcebe7;
+  --color-teal-200: #b9d6ce;
+  --color-teal-500: #3d8279;
+  --color-teal-600: #2f6f68;
+  --color-teal-700: #265a54;
+  --color-teal-800: #1f4844;
+
+  --color-clay-50: #fbf1ec;
+  --color-clay-600: #a4532f;
+  --color-amber-50: #fbf5e8;
+  --color-amber-700: #87600f;
+  --color-slate-50: #eff1f6;
+  --color-slate-600: #45506d;
+  --color-slate-700: #364059;
+
+  --shadow-soft: 0 1px 2px rgb(35 39 43 / 0.04), 0 4px 16px -4px rgb(35 39 43 / 0.08);
+  --shadow-lift: 0 2px 4px rgb(35 39 43 / 0.05), 0 12px 32px -8px rgb(35 39 43 / 0.14);
+
+  --animate-breathe: breathe 2.4s ease-in-out infinite;
+  --animate-fade-up: fade-up 0.35s ease-out both;
+
+  @keyframes breathe {
+    0%, 100% { transform: scale(1); opacity: 0.55; }
+    50% { transform: scale(1.06); opacity: 0.2; }
+  }
+  @keyframes fade-up {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+  }
+  body {
+    @apply bg-paper font-sans text-ink antialiased;
+    font-size: 1rem;
+    line-height: 1.55;
+  }
+  h1, h2, h3 {
+    @apply font-serif text-ink;
+    font-optical-sizing: auto;
+    letter-spacing: -0.01em;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-teal-500);
+    outline-offset: 2px;
+    border-radius: 6px;
+  }
+  ::selection {
+    background: var(--color-teal-100);
+  }
+}
+
+@utility card {
+  @apply rounded-2xl border border-line bg-white shadow-soft;
+}
+@utility btn {
+  @apply inline-flex items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-[0.95rem] font-semibold transition-colors duration-150 disabled:cursor-not-allowed disabled:opacity-50;
+}
+@utility btn-primary {
+  @apply btn bg-teal-600 text-white hover:bg-teal-700 active:bg-teal-800;
+}
+@utility btn-secondary {
+  @apply btn border border-line-strong bg-white text-ink hover:bg-sand;
+}
+@utility btn-ghost {
+  @apply btn text-ink-soft hover:bg-sand hover:text-ink;
+}
+@utility eyebrow {
+  @apply text-xs font-semibold tracking-[0.12em] text-teal-700 uppercase;
+}
+@utility chip {
+  @apply inline-flex items-center gap-1.5 rounded-full border border-line bg-white px-3 py-1 text-sm text-ink-soft;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}

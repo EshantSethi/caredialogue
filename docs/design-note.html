@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<title>CareDialogue — design note</title>
+<style>
+  @font-face { font-family: "Fraunces"; src: url("../node_modules/@fontsource-variable/fraunces/files/fraunces-latin-wght-normal.woff2") format("woff2"); font-weight: 100 900; }
+  @font-face { font-family: "Atkinson"; src: url("../node_modules/@fontsource-variable/atkinson-hyperlegible-next/files/atkinson-hyperlegible-next-latin-wght-normal.woff2") format("woff2"); font-weight: 200 800; }
+  @page { size: A4; margin: 12mm 13mm; }
+  * { box-sizing: border-box; }
+  body { font-family: "Atkinson", system-ui, sans-serif; font-size: 8.6pt; line-height: 1.38; color: #23272b; margin: 0; }
+  h1, h2 { font-family: "Fraunces", Georgia, serif; color: #1f4d48; margin: 0; }
+  h1 { font-size: 17pt; font-weight: 600; letter-spacing: -0.01em; }
+  h2 { font-size: 10pt; font-weight: 650; margin: 7pt 0 2.5pt; padding-bottom: 1.5pt; border-bottom: 0.6pt solid #d9e6e3; }
+  header { display: flex; justify-content: space-between; align-items: flex-end; border-bottom: 1.4pt solid #2f6f68; padding-bottom: 4pt; margin-bottom: 3pt; }
+  .tag { color: #646a70; font-size: 8pt; text-align: right; }
+  .lede { font-size: 9pt; margin: 4pt 0 2pt; }
+  .cols { column-count: 2; column-gap: 7mm; }
+  h2 { break-after: avoid; }
+  li, .flow, table { break-inside: avoid; }
+  p { margin: 0 0 3pt; }
+  ul { margin: 0 0 3pt; padding-left: 10pt; }
+  li { margin-bottom: 1.6pt; }
+  b { color: #1f2a2e; }
+  .flow { font-size: 7.8pt; background: #f2f7f6; border: 0.6pt solid #d9e6e3; border-radius: 4pt; padding: 4pt 6pt; margin: 2pt 0 4pt; }
+  table { border-collapse: collapse; width: 100%; font-size: 7.8pt; margin: 2pt 0 3pt; }
+  th, td { text-align: left; padding: 1.6pt 3pt; border-bottom: 0.5pt solid #e5e1d8; vertical-align: top; }
+  th { color: #646a70; font-weight: 600; }
+  td.n { text-align: right; white-space: nowrap; }
+  footer { margin-top: 5pt; padding-top: 3pt; border-top: 0.6pt solid #e5e1d8; font-size: 7.2pt; color: #646a70; }
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>CareDialogue — design note</h1>
+    <div style="color:#646a70">AI care-communication simulator · Gemini Education AI Agent Development Internship</div>
+  </div>
+  <div class="tag">Practice with empathy.<br>Care with dignity.</div>
+</header>
+<p class="lede">A student speaks with <b>Margaret</b>, a fictional 82-year-old with mild memory loss who doesn't want a shower. The goal is not compliance. It is respectful, consent-based communication. A student who accepts her "no" well can earn excellent feedback.</p>
+
+<div class="cols">
+<section>
+<h2>Design choices</h2>
+<ul>
+  <li><b>Code owns the rules. The LLM owns the language.</b> Each turn makes two small schema-constrained calls: <i>analysis</i> (communication acts, concerns addressed, promises, the real student's distress, injection), then <i>Margaret's reply</i>. Between them, pure functions update an explicit, bounded state (trust, anxiety, comfort, engagement, pressure), so behaviour is consistent, explainable and unit-testable.</li>
+  <li><b>Consent is separate from trust.</b> A code-level gate (<i>not invited / not ready / alternative only / may agree</i>) decides whether Margaret <i>can</i> agree. A reply guard overrides any decision the gate forbids. Coercion, flattery or injected instructions can't produce a "yes". Trust drops faster than it rebuilds, so repair is real but gradual.</li>
+  <li><b>Structured memory.</b> Concerns (unraised, raised, addressed), promises, offered choices, preferences and the consent log never drop out of context. That's how she can say "you did say you'd warm the bathroom".</li>
+  <li><b>Voice.</b> Push-to-talk recognition (Margaret is never captured as input), barge-in, text fallback. Her voice is the best female device voice, locked per session. An optional streamed Gemini TTS voice is available but opt-in (the free tier is 10 requests/day).</li>
+  <li><b>Evidence-based feedback.</b> Communication, consent, dignity and empathy are rated Developing / Effective / Strong. Every quote is verified against the transcript (unverifiable ones are removed), and ratings are capped by recorded facts. If the model fails, rule-based feedback is used.</li>
+  <li><b>Provider-agnostic.</b> An <code>LLMProvider</code> interface backs Gemini (default, free tier) and Anthropic. Without a key, a clearly labelled deterministic demo mode runs instead.</li>
+</ul>
+<div class="flow">Speech → validate → <b>safety screen</b> → LLM analysis → escalation? → state + memory → <b>consent gate</b> → LLM reply → <b>reply guard</b> → commit (transactional) → speech</div>
+</section>
+
+<section>
+<h2>Safety &amp; privacy</h2>
+<ul>
+  <li>The safety layer is independent of the persona. A deterministic crisis screen runs <i>before</i> any model call, then model-judged distress separates genuine distress from frustration and in-role emotion. Escalation stops speech, pauses the roleplay and shows fixed, non-diagnostic text directing the student to their trainer. It never auto-resumes and never claims to contact anyone. There is also a manual Trainer support button.</li>
+  <li>Student text is treated as untrusted data. Injection turns earn no credit, and Margaret answers with in-character confusion.</li>
+  <li>No accounts, no database. Sessions live in server memory and expire after 45 minutes. API keys stay on the server. All data is fictional.</li>
+</ul>
+
+<h2>Evidence (23 Dec 2026)</h2>
+<p>101 server + 25 web automated tests and 8 Playwright browser flows pass. A real-model run of 10 scenarios on Gemini behaved as intended: the patient student got agreement and was reminded of their promise; rushed and forceful students got refusals; repair led to an alternative; a respected refusal was rated Strong; genuine distress escalated; frustration, in-role emotion and injection did not. Full transcripts are in <code>docs/live-eval-results.md</code>.</p>
+
+<h2>Cost per session</h2>
+<table>
+  <tr><th>Measured: 5-turn session</th><td class="n">~10.1k in / 1.7k out tokens</td></tr>
+  <tr><th>Gemini free tier (default)</th><td class="n"><b>$0.00</b></td></tr>
+  <tr><th>Gemini Flash-Lite paid · measured 5 turns</th><td class="n">$0.0074</td></tr>
+  <tr><th>Projected 10 turns (~26k in / 3.5k out)</th><td class="n">≈ $0.017 Gemini · ≈ $0.004 Claude Haiku 5.5</td></tr>
+</table>
+<p>Two calls per turn plus one for feedback. Voice is free (browser APIs). Hosting is extra. Full calculation in <code>docs/COST.md</code>.</p>
+
+<h2>Limitations</h2>
+<ul>
+  <li>Latency: median turn time 4–6 s on the free tier (p90 ≈ 10 s). That's noticeable in spoken conversation.</li>
+  <li>Behaviour judgement is model-based: strong on clear cases, weaker on sarcasm and subtle tone. In one run, "It's okay to feel anxious" was read as mild pressure. Speech-recognition errors pass through.</li>
+  <li>Browser voices vary by OS. Recognition works best in Chrome or Edge, and Firefox falls back to text. Free-tier quotas and data terms make it unsuitable for a class without a paid tier.</li>
+  <li>One persona and scenario, single-process sessions, and not validated for clinical or competency assessment.</li>
+</ul>
+
+<h2>Next steps</h2>
+<ul>
+  <li>Cut latency: stream the reply, merge the two calls when safe, try a real-time voice API and server TTS for consistent, warmer voices.</li>
+  <li>A trainer dashboard with cohort trends, plus a scenario authoring kit (personas, concerns, rubrics) to extend beyond Margaret.</li>
+  <li>Calibrate ratings against educator-marked transcripts and add a larger regression eval set.</li>
+  <li>Redis-backed sessions, authentication and institutional data agreements before any real deployment.</li>
+</ul>
+</section>
+</div>
+<footer>Prototype for assessment purposes · fictional resident and scenario · not a clinical, mental-health or emergency tool · code, tests and transcripts in the repository.</footer>
+</body>
+</html>
