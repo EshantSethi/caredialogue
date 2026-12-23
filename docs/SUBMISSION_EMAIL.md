@@ -16,7 +16,7 @@ Thank you for the opportunity. Please find my submission for the Margaret care-c
 
 **Links**
 - Source code: https://github.com/EshantSethi/caredialogue
-- Demo video (3 min): [VIDEO_LINK]
+- Demo video (3 min): https://drive.google.com/file/d/1BGSTP8w1qPJ9ncEeGRlwsXjSMYGLZ8b1/view?usp=sharing
 - One-page design note (PDF): [DESIGN_NOTE_LINK] (also included in the repository at `docs/design-note.pdf`)
 - Live demo (optional): [LIVE_DEMO_LINK]
 

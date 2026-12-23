@@ -4,6 +4,8 @@
 
 CareDialogue is a voice-first web prototype. A healthcare student practises a difficult conversation with **Margaret**, a fictional 82-year-old care-home resident with mild memory loss who doesn't want a shower this morning. Margaret responds to *how* the student communicates. Patience, choices and asking permission build trust. Rushing or coercion make her refuse. A student who respectfully accepts her "no" can still get excellent feedback.
 
+**▶ [Watch the 3-minute demo video](https://drive.google.com/file/d/1BGSTP8w1qPJ9ncEeGRlwsXjSMYGLZ8b1/view?usp=sharing)**
+
 > Built for the Gemini Education *AI Agent Development Internship* take-home. All people, places and conversations are fictional. No real student or resident data is used or stored.
 
 | Welcome | Live conversation | Feedback |

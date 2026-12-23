@@ -13,7 +13,7 @@ The Internshala upload accepts zip/pdf/doc/ppt/xls/png/jpg/mp3/mp4 files, **50 M
 - [x] Submission message template: `docs/SUBMISSION_EMAIL.md`
 
 ## You need to do
-- [ ] **Record the 3-minute demo video** following `docs/DEMO_SCRIPT.md`, in **Live AI** mode
+- [x] **Record the 3-minute demo video** following `docs/DEMO_SCRIPT.md`, in **Live AI** mode
 - [ ] Watch it back: both voices audible, ≤ 3:00, nothing private on screen (no `.env`, no browser tabs or bookmarks)
 - [ ] **Code hosting** (choose one):
   - GitHub repository (recommended for the assignment link). Before the first push, run `git status` and confirm `.env` and `1.env/` are **not** listed
