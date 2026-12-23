@@ -17,8 +17,7 @@ Thank you for the opportunity. Please find my submission for the Margaret care-c
 **Links**
 - Source code: https://github.com/EshantSethi/caredialogue
 - Demo video (3 min): https://drive.google.com/file/d/1BGSTP8w1qPJ9ncEeGRlwsXjSMYGLZ8b1/view?usp=sharing
-- One-page design note (PDF): [DESIGN_NOTE_LINK] (also included in the repository at `docs/design-note.pdf`)
-- Live demo (optional): [LIVE_DEMO_LINK]
+- One-page design note (PDF): https://github.com/EshantSethi/caredialogue/blob/main/docs/design-note.pdf (also attached)
 
 It runs locally with `npm install && npm run build && npm start`. With a free Gemini API key it runs in Live AI mode; without one, it runs in a clearly labelled demo mode. All data is fictional, and nothing is stored after a session.
 
