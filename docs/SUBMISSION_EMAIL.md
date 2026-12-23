@@ -15,7 +15,7 @@ Thank you for the opportunity. Please find my submission for the Margaret care-c
 - End-of-session feedback on communication, consent and dignity, with quotes checked against the transcript
 
 **Links**
-- Source code: [REPOSITORY_LINK]
+- Source code: https://github.com/EshantSethi/caredialogue
 - Demo video (3 min): [VIDEO_LINK]
 - One-page design note (PDF): [DESIGN_NOTE_LINK] (also included in the repository at `docs/design-note.pdf`)
 - Live demo (optional): [LIVE_DEMO_LINK]
